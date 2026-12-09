@@ -284,13 +284,6 @@ A major integration challenge was unintended Q2/Q3 conduction during transitions
 
 Key lessons include the importance of source-referenced gate voltages, timing co-design across control and power circuitry, early system integration, and evaluating local circuit changes against overall converter efficiency. The project also demonstrated the need to account for practical control-circuit losses and parasitics when translating analytical optimization into transistor-level designs.
 
-## Project Documentation
-
-- [Design evidence and figure index](docs/figure-index.md)
-- Final course presentation: not included in this public-facing package; a reviewed copy may be added separately.
-
-This repository is a design portfolio and simulation record, not a standalone reproducible Cadence project. Foundry PDK files, device models, native design databases and optimization scripts are not included. Review course, team and foundry publication permissions before distributing schematics or simulation captures.
-
 ## Tools Used
 
 | Tool | Usage |
