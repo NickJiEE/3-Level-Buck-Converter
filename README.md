@@ -23,8 +23,6 @@
 - [Verification and Simulation](#verification-and-simulation)
 - [Results](#results)
 - [Individual Contributions](#individual-contributions)
-- [Design Challenges and Lessons Learned](#design-challenges-and-lessons-learned)
-- [Project Documentation](#project-documentation)
 - [Tools Used](#tools-used)
 - [References](#references)
 
@@ -48,8 +46,8 @@ The converter combines a four-switch power stage with dual-ramp analog voltage-m
 | Output ripple | < 50 mV | 6.09 mV (nominal) |
 | Load-transient deviation | < 50 mV | 10.93 mV (1.0 → 1.5 A) |
 | Line-transient deviation | < 50 mV | 16.224 mV (2.0 → 1.8 V) |
-| Load regulation | 1 mV/A | 27.56 µV/A (final summary) |
-| Line regulation | 1 mV/V | 459.9 µV/V (final summary) |
+| Load regulation | 1 mV/A | 27.56 µV/A |
+| Line regulation | 1 mV/V | 459.9 µV/V |
 | Efficiency | > 80% | 84% nominal; slightly below target at SS and FF |
 | Temperature | −40 to 80 °C | Functional at different test corners |
 | Figure of merit | < 0.5 W·mm² | 0.260 W·mm² (nominal) |
@@ -214,7 +212,7 @@ Verification covered block-level and top-level transients, gate timing and shoot
 | SS, 1.6 V, −40 °C | 79.65% | 0.349 | 792–805 mV |
 | FF, 2.0 V, 80 °C | 79.66% | 0.349 | 796–802 mV |
 
-The converter remained functional at the different corners, but SS and FF efficiency fell slightly below the 80% target. The final report attributes this to timing mismatch. Only these three corners were simulated.
+The converter remained functional at the different corners, but SS and FF efficiency fell slightly below the 80% target. Only these three corners were simulated.
 
 ### Load and Line Transients
 
@@ -273,7 +271,7 @@ The complete converter is a collaborative team design; the remaining power-stage
 | --- | --- |
 | Cadence Virtuoso | Transistor-level schematic design, symbol creation and hierarchical integration |
 | Cadence ADE L / Spectre | Circuit simulation, waveform characterization, transient analysis and PVT verification |
-| Python | Numerical component optimization (as identified in the final report) |
+| Python | Numerical component optimization |
 
 ## References
 
