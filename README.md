@@ -36,11 +36,9 @@ This project explores high-frequency integrated power delivery for applications 
 
 The converter combines a four-switch power stage with dual-ramp analog voltage-mode PWM, active flying-capacitor balancing, source-referenced gate drivers, and auxiliary supply generation. All active functional blocks were integrated at the transistor level and evaluated through schematic-level simulation in Cadence Virtuoso.
 
-The project was completed as a three-person team. My primary responsibilities were project coordination, gate-driver and level-shifter design, deadtime-control modification, and top-level and PVT verification.
-
 ## Specifications
 
-| Parameter | Design target | Reported result |
+| Parameter | Design target | Result |
 | --- | --- | --- |
 | Technology | TSMC 65nm | TSMC 65nm |
 | Switching frequency | — | 80 MHz |
@@ -53,10 +51,10 @@ The project was completed as a three-person team. My primary responsibilities we
 | Load regulation | 1 mV/A | 27.56 µV/A (final summary) |
 | Line regulation | 1 mV/V | 459.9 µV/V (final summary) |
 | Efficiency | > 80% | 84% nominal; slightly below target at SS and FF |
-| Temperature | −40 to 80 °C | Functional at reported test corners |
+| Temperature | −40 to 80 °C | Functional at different test corners |
 | Figure of merit | < 0.5 W·mm² | 0.260 W·mm² (nominal) |
 
-Nominal operating point: V<sub>IN</sub> = 2 V, V<sub>OUT</sub> = 0.8 V, I<sub>OUT</sub> = 1 A, TT, 27 °C. Results are simulations, not silicon measurements. The full load-current range remains unverified.
+Nominal operating point: V<sub>IN</sub> = 2 V, V<sub>OUT</sub> = 0.8 V, I<sub>OUT</sub> = 1 A, TT, 27 °C.
 
 ---
 
@@ -70,7 +68,7 @@ The voltage feedback loop compares the output against a reference through an err
 
 The power stage uses two low-threshold PMOS switches (Q1/Q2) and two low-threshold NMOS switches (Q3/Q4), with a deep-N-well device for the floating Q3. The flying capacitor is connected between the intermediate nodes of the four-switch stack.
 
-| Parameter | Final reported value |
+| Parameter | Final value |
 | --- | ---: |
 | PMOS switch width | 53.2 mm |
 | NMOS switch width | 36.2 mm |
@@ -82,7 +80,7 @@ The power stage uses two low-threshold PMOS switches (Q1/Q2) and two low-thresho
 | Effective flying-capacitor area | 0.5 mm² |
 | Output capacitance | 30 nF |
 | Effective output-capacitor area | 0.15 mm² |
-| Reported total estimated area | 1.709 mm² |
+| Total estimated area | 1.709 mm² |
 
 ![Power-stage schematic](images/power_stage.png)
 
@@ -109,7 +107,7 @@ The driver chains were sized using tapered inverter stages, with additional fina
 | Q3 (middle) | 6 | 5× | 1.5× | 1,125 µm | 21.45 |
 | Q4 (lower) | 6 | 5× | 1× | 1,250 µm | 19.31 |
 
-Integrated driver timing reported for the S1 → S4 → S3 → S4 switching sequence:
+Integrated driver timing captured for the S1 → S4 → S3 → S4 switching sequence:
 
 | Driver | tPLH | tPHL | Rise time | Fall time |
 | --- | ---: | ---: | ---: | ---: |
@@ -118,11 +116,11 @@ Integrated driver timing reported for the S1 → S4 → S3 → S4 switching sequ
 | Q3 | 360.3 ps | 324.9 ps | 105.8 ps | 76.88 ps |
 | Q4 | 349.4 ps | 307.8 ps | 94.18 ps | 66.77 ps |
 
-Reported combined average driver power: **13.44 mW**, corresponding to approximately **168 pJ per 80 MHz cycle**.
+Simulated combined average driver power: **13.44 mW**, corresponding to approximately **168 pJ per 80 MHz cycle**.
 
 ![Integrated gate-driver transient simulation](images/gate_driver_transient.png)
 
-The final integrated simulation reported a maximum switch current of 2.27 A at Q2. Gate-driver functionality was checked under the reported top-level PVT conditions.
+The final integrated simulation reported a maximum switch current of 2.27 A at Q2. Gate-driver functionality was checked under the top-level PVT conditions.
 
 ### Level Shifter
 
@@ -165,7 +163,7 @@ Positive midpoint deadtime was obtained for all four transitions. Switch-current
 
 The analog voltage-mode controller uses a master relaxation oscillator, one-shot generators, dual ramps, and a two-stage comparator to produce the PWM signals. Output regulation uses a two-stage OTA error amplifier and a Type III compensator.
 
-| Averaged-model loop metric | Reported value |
+| Averaged-model loop metric | Value |
 | --- | ---: |
 | Gain | 57.3 dB |
 | Unity-gain frequency | 1.762 MHz |
@@ -182,7 +180,7 @@ An active balancing controller senses the flying-capacitor voltage and applies d
 
 ![Flying-capacitor balancing controller](images/flying_cap_balancing.png)
 
-At the reported nominal operating point with C<sub>FLY</sub> = 100 nF, the average flying-capacitor voltage was 988.78 mV, with 56.88 mV peak-to-peak ripple.
+At the nominal operating point with C<sub>FLY</sub> = 100 nF, the average flying-capacitor voltage was 988.78 mV, with 56.88 mV peak-to-peak ripple.
 
 ![Flying-capacitor tracking during input variation](images/flying_cap_tracking.png)
 
@@ -204,16 +202,7 @@ The final closed-loop schematic integrates the practical power switches, gate dr
 
 ### Simulation Coverage
 
-| Analysis | Purpose |
-| --- | --- |
-| Block-level transient | Level translation, driver delay and power |
-| Top-level transient | Closed-loop regulation, ripple, efficiency and FOM |
-| Gate timing and current | Deadtime, floating-domain tracking and shoot-through |
-| Averaged-model AC | Feedback-loop stability |
-| Load transient | Response to 1.0 ↔ 1.5 A load changes |
-| Line transient | Response to 2.0 ↔ 1.8 V input changes |
-| PVT corner checks | Functional operation and efficiency at reported TT, SS and FF conditions |
-| Voltage-range checks | Operation at selected input and output voltage endpoints |
+Verification covered block-level and top-level transients, gate timing and shoot-through checks, averaged-model AC stability, load and line steps, three PVT corners, and selected input/output voltage endpoints.
 
 ![Nominal closed-loop simulation](images/closed_loop_tt.png)
 
@@ -225,11 +214,11 @@ The final closed-loop schematic integrates the practical power switches, gate dr
 | SS, 1.6 V, −40 °C | 79.65% | 0.349 | 792–805 mV |
 | FF, 2.0 V, 80 °C | 79.66% | 0.349 | 796–802 mV |
 
-The converter remained functional at the reported corners, but SS and FF efficiency fell slightly below the 80% target. The final report attributes this to timing mismatch. These combined PVT cases are not an exhaustive Cartesian sweep of all process, voltage and temperature combinations.
+The converter remained functional at the different corners, but SS and FF efficiency fell slightly below the 80% target. The final report attributes this to timing mismatch. Only these three corners were simulated.
 
 ### Load and Line Transients
 
-| Transition | Reported output deviation |
+| Transition | Output deviation |
 | --- | ---: |
 | Load: 1.0 → 1.5 A | 10.93 mV |
 | Line: 2.0 → 1.8 V | 16.224 mV |
@@ -239,7 +228,7 @@ The converter remained functional at the reported corners, but SS and FF efficie
 
 ![Line step from 2 V to 1.8 V](images/line_step_down.png)
 
-The higher load current increases resistive conduction losses, consistent with the reported efficiency reduction during the load-step test. The line-step test shows a reversible efficiency change; reduced switching-voltage stress is one possible contributor. The exact line-step efficiency change is omitted pending reconciliation of the report annotation with the simulation values.
+The higher load current increases resistive conduction losses, consistent with the reported efficiency reduction during the load-step test. The line-step test shows a reversible efficiency change; reduced switching-voltage stress is one possible contributor.
 
 ## Results
 
@@ -248,7 +237,7 @@ The higher load current increases resistive conduction losses, consistent with t
 | Nominal efficiency | 85% | **84%** |
 | FOM | 0.241 W·mm² | **0.260 W·mm²** |
 
-Additional voltage-range checks reported the following efficiencies:
+Additional voltage-range checks resulted the following efficiencies:
 
 | Input voltage | Output voltage | Efficiency |
 | --- | --- | ---: |
@@ -257,7 +246,7 @@ Additional voltage-range checks reported the following efficiencies:
 | 1.6 V | 0.6 V | 82.80% |
 | 1.6 V | 1.2 V | 84.56% |
 
-The reported estimated component area is 1.709 mm². This is an analytical area estimate, not a measured layout footprint. The project demonstrates schematic-level functionality and nominal efficiency; layout, extraction, fabrication and silicon characterization are outside the documented scope. Full load-range verification and improvement of corner efficiency remain open.
+The estimated component area is 1.709 mm². The project demonstrates schematic-level functionality and nominal efficiency. Full load-range verification and improvement of corner efficiency remain open.
 
 ---
 
@@ -272,17 +261,11 @@ The reported estimated component area is 1.709 mm². This is an analytical area 
 | Level-shifter design | Designed and characterized voltage-domain translation circuitry, including propagation delay, power and device stress |
 | Deadtime control | Modified and tuned the complementary enable generator for non-overlapping power-switch operation |
 | Top-level verification | Evaluated integrated converter functionality, switching waveforms, efficiency, ripple and transient behavior |
-| PVT verification | Checked integrated operation and performance under reported process, voltage and temperature conditions |
+| PVT verification | Checked integrated operation and performance under different process, voltage and temperature conditions |
 | Schematic hierarchy | Designed reusable symbols across functional blocks for hierarchical integration |
 | Technical documentation | Coordinated progress reports and final presentation development |
 
 The complete converter is a collaborative team design; the remaining power-stage, feedback and auxiliary circuits are presented for system context, not claimed as individual work.
-
-## Design Challenges and Lessons Learned
-
-A major integration challenge was unintended Q2/Q3 conduction during transitions of the floating supply domain. Gate-to-source clamping and additional timing delays were explored, but introduced efficiency trade-offs. The team ultimately simplified the middle-driver architecture by removing two supply-selection multiplexers while retaining the input-selection function. This reduced the unwanted current spikes without relying on the experimental ideal clamp.
-
-Key lessons include the importance of source-referenced gate voltages, timing co-design across control and power circuitry, early system integration, and evaluating local circuit changes against overall converter efficiency. The project also demonstrated the need to account for practical control-circuit losses and parasitics when translating analytical optimization into transistor-level designs.
 
 ## Tools Used
 
