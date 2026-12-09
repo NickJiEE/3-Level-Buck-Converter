@@ -86,8 +86,6 @@ The power stage uses two low-threshold PMOS switches (Q1/Q2) and two low-thresho
 
 ![Power-stage schematic](images/power_stage.png)
 
-*The schematic capture shows an earlier 200 nF flying-capacitor setting; the final design summary and balancing simulation report 100 nF.*
-
 Device characterization and numerical optimization were used to select switch sizes and passive components based on efficiency and area. The final analytical estimate was 85% efficiency with a FOM of 0.241 W·mm². The figure below illustrates an earlier switch-sizing sweep, not the final optimum.
 
 ![Switch sizing optimization sweep](images/switch_optimization.png)
